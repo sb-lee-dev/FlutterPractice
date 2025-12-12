@@ -12,3 +12,10 @@ void main() {
     ),
   );
 }
+
+Widget build(context) {
+  return Padding(
+    padding: EdgeInsets.all(10), // 여기 밑줄 떠야 정상
+    child: Text("Hello"),
+  );
+}
