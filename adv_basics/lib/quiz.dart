@@ -33,6 +33,13 @@ class _QuizState extends State<Quiz> {
     }
   }
 
+  void resetAnswers() {
+    setState(() {
+      selectedAnswers = [];
+      activeScreen = 'start-screen';
+    });
+  }
+
   @override
   Widget build(conext) {
     return MaterialApp(
@@ -52,7 +59,10 @@ class _QuizState extends State<Quiz> {
               ? StartScreen(switchScreen)
               : activeScreen == 'questions-screen'
               ? QuestionsScreen(onSelectAnswer: chooseAnswer)
-              : ResultsScreen(chosenAnswers: selectedAnswers),
+              : ResultsScreen(
+                  chosenAnswers: selectedAnswers,
+                  resetAnswers: resetAnswers,
+                ),
         ),
       ),
     );
