@@ -34,6 +34,9 @@ class _ExpansesState extends State<Expenses> {
       useSafeArea: true,
       isScrollControlled: true,
       context: context,
+      constraints: BoxConstraints(
+        maxWidth: double.infinity, // ⭐ 핵심
+      ),
       builder: (ctx) => NewExpense(onAddExpense: _addExpense),
     );
   }
