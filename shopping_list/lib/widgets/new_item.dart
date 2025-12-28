@@ -22,7 +22,7 @@ class _NewItemstate extends State<NewItem> {
   var _endteredQuantity = 1;
   Category _selectedCategory = categories[Categories.vegetables]!;
 
-  void _saveItem() {
+  void _saveItem() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
       final url = Uri.https(
@@ -30,7 +30,7 @@ class _NewItemstate extends State<NewItem> {
         'shopping-list.json',
       );
 
-      http.post(
+      final response = await http.post(
         url,
         headers: {'Content-Type': 'application/json'},
         body: json.encode({
@@ -40,7 +40,14 @@ class _NewItemstate extends State<NewItem> {
         }),
       );
 
-      // Navigator.of(context).pop();
+      print(response.body);
+      print(response.statusCode);
+
+      if (!context.mounted) {
+        return;
+      }
+
+      Navigator.of(context).pop();
     }
   }
 
