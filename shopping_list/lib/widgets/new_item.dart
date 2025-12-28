@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shopping_list/data/categories.dart';
+import 'package:shopping_list/models/category.dart';
+import 'package:shopping_list/models/grocery_item.dart';
 
 class NewItem extends StatefulWidget {
   const NewItem({super.key});
@@ -12,9 +14,22 @@ class NewItem extends StatefulWidget {
 
 class _NewItemstate extends State<NewItem> {
   final _formKey = GlobalKey<FormState>();
+  var _enterdName = '';
+  var _endteredQuantity = 1;
+  Category _selectedCategory = categories[Categories.vegetables]!;
 
   void _saveItem() {
-    _formKey.currentState!.validate();
+    if (_formKey.currentState!.validate()) {
+      _formKey.currentState!.save();
+      Navigator.of(context).pop(
+        GroceryItem(
+          id: DateTime.now().toString(),
+          name: _enterdName,
+          quantity: _endteredQuantity,
+          category: _selectedCategory!,
+        ),
+      );
+    }
   }
 
   @override
@@ -39,6 +54,9 @@ class _NewItemstate extends State<NewItem> {
                   }
                   return null;
                 },
+                onSaved: (value) {
+                  _enterdName = value!;
+                },
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -49,7 +67,7 @@ class _NewItemstate extends State<NewItem> {
                         label: Text('Quantity'),
                       ),
                       keyboardType: TextInputType.number,
-                      initialValue: '1',
+                      initialValue: _endteredQuantity.toString(),
                       validator: (value) {
                         if (value == null ||
                             value.isEmpty ||
@@ -59,11 +77,15 @@ class _NewItemstate extends State<NewItem> {
                         }
                         return null;
                       },
+                      onSaved: (value) {
+                        _endteredQuantity = int.parse(value!);
+                      },
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: DropdownButtonFormField(
+                      initialValue: _selectedCategory,
                       items: [
                         for (final category in categories.entries)
                           DropdownMenuItem(
@@ -81,7 +103,9 @@ class _NewItemstate extends State<NewItem> {
                             ),
                           ),
                       ],
-                      onChanged: (value) {},
+                      onChanged: (value) {
+                        _selectedCategory = value!;
+                      },
                     ),
                   ),
                 ],
