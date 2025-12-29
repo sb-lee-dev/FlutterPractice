@@ -1,16 +1,29 @@
+import 'package:favorite_places/providers/user_places.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class AddplaceScreen extends StatefulWidget {
+class AddplaceScreen extends ConsumerStatefulWidget {
   const AddplaceScreen({super.key});
 
   @override
-  State<AddplaceScreen> createState() {
+  ConsumerState<AddplaceScreen> createState() {
     return _AddplaceScreenState();
   }
 }
 
-class _AddplaceScreenState extends State<AddplaceScreen> {
+class _AddplaceScreenState extends ConsumerState<AddplaceScreen> {
   final _titleController = TextEditingController();
+
+  void _savePlace() {
+    final enteredTitle = _titleController.text;
+
+    if (enteredTitle.isEmpty) {
+      return;
+    }
+
+    ref.read(userPlacesProvider.notifier).addPlace(enteredTitle);
+    Navigator.of(context).pop();
+  }
 
   @override
   void dispose() {
@@ -33,7 +46,7 @@ class _AddplaceScreenState extends State<AddplaceScreen> {
             ),
             const SizedBox(height: 16),
             ElevatedButton.icon(
-              onPressed: () {},
+              onPressed: _savePlace,
               icon: const Icon(Icons.add),
               label: const Text('Add Place'),
             ),
