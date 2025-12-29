@@ -12,6 +12,7 @@ final colorScheme = ColorScheme.fromSeed(
 final theme = ThemeData().copyWith(
   scaffoldBackgroundColor: colorScheme.surface,
   colorScheme: colorScheme,
+  appBarTheme: AppBarTheme(backgroundColor: Colors.black),
   textTheme: GoogleFonts.ubuntuCondensedTextTheme().copyWith(
     titleSmall: GoogleFonts.ubuntuCondensed(fontWeight: FontWeight.bold),
     titleMedium: GoogleFonts.ubuntuCondensed(fontWeight: FontWeight.bold),
