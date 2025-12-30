@@ -1,6 +1,7 @@
 import 'package:favorite_places/model/place.dart';
 import 'package:favorite_places/screens/map.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class PlaceDetailScreen extends StatelessWidget {
   const PlaceDetailScreen({super.key, required this.place});
@@ -10,8 +11,9 @@ class PlaceDetailScreen extends StatelessWidget {
   String get locationImage {
     final lat = place.location.latitude;
     final lng = place.location.longitude;
+    final googleApiKey = dotenv.env['GOOGLE_MAPS_API_KEY'];
 
-    return 'https://maps.googleapis.com/maps/api/staticmap?center=$lat,$lng&zoom=16&size=600x300&maptype=roadmap&markers=color:red%7Clabel:B%7C$lat,$lng&key=AIzaSyCNwtvSryhw-9aQl7sdrssP6sdM6AFbxQs';
+    return 'https://maps.googleapis.com/maps/api/staticmap?center=$lat,$lng&zoom=16&size=600x300&maptype=roadmap&markers=color:red%7Clabel:B%7C$lat,$lng&key=$googleApiKey';
   }
 
   @override
